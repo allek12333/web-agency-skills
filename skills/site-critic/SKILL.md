@@ -36,6 +36,7 @@ Usage limits (always follow these):
 - For each, note: where the phone number / main button sits, what the hero shows, how much motion or 3D is used, trust signals, and roughly how fast it feels.
 - Return the common patterns and standout exceptions, with site names.
 - Never invent traffic numbers. Say "no traffic data found" if so.
+- For real speed numbers, run `python3 scripts/pagespeed.py SITE1 SITE2 ... ` (from this skill's folder) on the benchmark sites and the user's site; it prints a performance summary table. If Google's no-key quota is used up, say so and skip speed scores rather than guessing.
 
 ### Agent B: Design and motion critic (always)
 Judge:
@@ -51,7 +52,7 @@ If there's a live URL, check:
 - Mobile layout, tap targets, sticky call or book button
 - Broken links, missing alt text, contrast
 - Basic SEO: titles, meta description, LocalBusiness schema, address / Maps info
-Use Playwright or Chrome DevTools tools if available, otherwise PageSpeed Insights.
+Run `python3 scripts/pagespeed.py URL --strategy both` for the scores and heaviest files. Use Playwright or Chrome DevTools tools if available for layout and tap targets.
 
 ## Step 3: Put it together (you, not an agent)
 Be honest. If the evidence says the idea is wrong for the business, say so plainly. If the evidence is thin, say that too.

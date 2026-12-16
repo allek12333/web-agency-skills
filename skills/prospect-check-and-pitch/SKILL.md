@@ -13,6 +13,8 @@ Search several ways before deciding (name + city, name + trade, phone number if 
 - Or only directory pages (Yelp, Angi, BBB, auto-generated listing pages, Google Business profile), Facebook or Instagram?
 - If they have a site: is it a cheap template, outdated, broken on mobile, or slow?
 
+If they have a site, run `python3 scripts/site_sniff.py DOMAIN` (Python 3, standard library only). It reports whether the site loads, HTTPS, mobile viewport, the builder it was made with (Wix, GoDaddy, Thryv, Topline Pro and others), copyright year, tap-to-call link and a rough verdict. Treat its verdict as a hint: still open the site and look. If the script can't run, check the same things by hand.
+
 Verdict, one of:
 - **No site:** strong prospect
 - **Weak site:** template, outdated or broken; good prospect for a redesign pitch

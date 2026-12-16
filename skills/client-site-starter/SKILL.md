@@ -30,7 +30,7 @@ Sections, in order (drop any that don't fit):
 Include:
 - Stack: React + Vite (or the stack the user names), Tailwind, GSAP with ScrollTrigger (pin and scrub only where it adds value), optional Lenis smooth scroll, Three.js only if the signature moment needs it.
 - Performance rules: respect prefers-reduced-motion, lazy-load heavy assets, lighter hero effect on mobile, target Lighthouse mobile 85+.
-- SEO basics: page title, meta description, LocalBusiness JSON-LD with the real name, address and phone or placeholders.
+- SEO basics: page title, meta description, LocalBusiness JSON-LD with the real name, address and phone or placeholders. Generate the JSON-LD with `python3 scripts/localbusiness_jsonld.py --name ... --type Plumber --city ... --state ...` (run `--list-types` for types) and paste its output into the prompt. Only pass a rating and review count you actually found.
 - Design tokens: colors, fonts (one display, one body), spacing.
 - Section-by-section spec with the exact animation for each.
 - A footer credit line with the user's studio name, or [STUDIO NAME].

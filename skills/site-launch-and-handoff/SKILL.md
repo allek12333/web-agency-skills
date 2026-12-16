@@ -8,7 +8,18 @@ description: Run a pre-launch check on a finished client site, then prepare the 
 Input: the live or preview URL, the client's business name, and the agreed price (if given).
 
 ## Part 1: Launch check
-Use Playwright or PageSpeed Insights if available. Report pass / fix for each:
+Run the scripts in `scripts/` first (Python 3, standard library only; run them from this skill's folder):
+
+```bash
+python3 scripts/pagespeed.py SITE --strategy both      # Lighthouse scores, LCP/CLS, heaviest files
+python3 scripts/check_links.py SITE                     # broken links/images, lists tel: and mailto: links
+python3 scripts/seo_check.py SITE                       # HTTPS + www redirects, title, meta, viewport, favicon, og:image, LocalBusiness schema
+python3 scripts/find_placeholders.py SITE               # leftover [PHONE], lorem ipsum, 555 numbers, example.com emails
+```
+
+Each script exits non-zero when it finds something to fix. `pagespeed.py` uses Google's PageSpeed API; if it says the no-key quota is used up, set a free `PSI_API_KEY` or use pagespeed.web.dev. If the scripts can't run (no Python or no network), use Playwright or PageSpeed Insights directly and check the same items by hand.
+
+Still look at the site yourself for the things scripts can't judge (animation smoothness, layout at each width). Report pass / fix for each:
 - **Mobile:** layout at 375px and 768px, tap targets, sticky call button works, no sideways scroll
 - **Speed:** PageSpeed mobile score, largest files (3D models, videos, images), suggest compression if heavy
 - **Animations:** smooth on mobile, prefers-reduced-motion respected, nothing blocks content from showing
